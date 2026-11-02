@@ -28,12 +28,34 @@ export const FloatingActions = () => (
   </div>
 );
 
+import { useLocation } from "react-router-dom";
+
 const NAV = [
-  { to: "/", label: "Our Story", end: true },
-  { to: "/menu", label: "Menu" },
-  { to: "/contact", label: "Contact Us" },
-  { to: "/order", label: "Place Your Order" },
+  { to: "/#story", label: "Our Story", end: false },
+  { to: "/#menu", label: "Menu", end: false },
+  { to: "/#contact", label: "Contact Us", end: false },
 ];
+
+const navLinkStyle = (isActive) => ({
+  background: isActive ? "var(--goat-orange)" : "transparent",
+  color: isActive ? "var(--goat-white)" : "var(--goat-green)",
+  border: "2.5px solid var(--goat-green)",
+});
+
+export const HashLink = ({ to, className, style, children, ...rest }) => {
+  const { pathname, hash } = useLocation();
+  const isActive = to === "/" ? pathname === "/" && !hash : pathname === "/" && hash === to.slice(to.indexOf("#"));
+  return (
+    <Link
+      to={to}
+      className={typeof className === "function" ? className({ isActive }) : className}
+      style={typeof style === "function" ? style({ isActive }) : style}
+      {...rest}
+    >
+      {children}
+    </Link>
+  );
+};
 
 export const Layout = ({ children }) => {
   const [open, setOpen] = useState(false);
@@ -46,40 +68,29 @@ export const Layout = ({ children }) => {
             <img src="/assets/logo.png" alt="GOAT Sliders" className="h-16 md:h-20 w-auto" style={{ mixBlendMode: "multiply" }} data-testid="header-logo" />
           </Link>
           <nav className="hidden md:flex items-center gap-2" data-testid="header-nav">
-            {NAV.filter((n) => n.to !== "/order").map((n) => (
-              <NavLink
+            {NAV.map((n) => (
+              <HashLink
                 key={n.to}
                 to={n.to}
-                end={n.end}
                 data-testid={`nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
                 className={({ isActive }) =>
                   `px-4 py-2 rounded-full font-medium uppercase tracking-wide text-sm transition-colors ${
-                    isActive
-                      ? "text-white"
-                      : "hover:text-white"
+                    isActive ? "text-white" : "hover:text-white"
                   }`
                 }
-                style={({ isActive }) => ({
-                  background: isActive ? "var(--goat-orange)" : "transparent",
-                  color: isActive ? "var(--goat-white)" : "var(--goat-green)",
-                  border: "2.5px solid var(--goat-green)",
-                })}
+                style={({ isActive }) => navLinkStyle(isActive)}
               >
                 {n.label}
-              </NavLink>
+              </HashLink>
             ))}
-            <NavLink
+            <HashLink
               to="/order"
               data-testid="nav-order-now"
               className="sticker-btn px-5 py-2 font-display uppercase text-sm"
-              style={({ isActive }) => ({
-                background: "var(--goat-orange)",
-                color: "var(--goat-white)",
-                boxShadow: isActive ? "2px 2px 0px var(--goat-green)" : "4px 4px 0px var(--goat-green)",
-              })}
+              style={{ background: "var(--goat-orange)", color: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-green)" }}
             >
               Order Now
-            </NavLink>
+            </HashLink>
           </nav>
           <button
             className="md:hidden p-2"
@@ -93,10 +104,9 @@ export const Layout = ({ children }) => {
         {open && (
           <nav className="md:hidden px-4 pb-4 flex flex-col gap-2" data-testid="mobile-nav" style={{ background: "var(--goat-cream)" }}>
             {NAV.map((n) => (
-              <NavLink
+              <HashLink
                 key={n.to}
                 to={n.to}
-                end={n.end}
                 onClick={() => setOpen(false)}
                 data-testid={`mobile-nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
                 className="px-4 py-3 rounded-full font-medium uppercase tracking-wide text-sm"
@@ -107,7 +117,7 @@ export const Layout = ({ children }) => {
                 })}
               >
                 {n.label}
-              </NavLink>
+              </HashLink>
             ))}
           </nav>
         )}
@@ -121,7 +131,7 @@ export const Layout = ({ children }) => {
           <img src="/assets/logo.png" alt="GOAT Sliders" className="h-28 w-auto bg-white rounded-2xl p-2" data-testid="footer-logo" />
           <div className="text-center md:text-left">
             <p className="text-lg" style={{ color: "var(--goat-cream)" }}>
-              Fresh, made-to-order sliders. Big flavour, fair prices.
+              Slidin' Deliciously — fresh, made-to-order sliders.
             </p>
             <p className="mt-2 text-sm" style={{ color: "var(--goat-yellow)" }}>
               goatsliders.com

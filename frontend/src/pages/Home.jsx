@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Flame, Clock, BadgeIndianRupee, ArrowRight } from "lucide-react";
+import { Flame, Clock, BadgeIndianRupee, ArrowRight, Phone, MessageCircle } from "lucide-react";
 import { MENU, IMAGES, CONTACT } from "@/data/menu";
 
 const WHY = [
-  { icon: Flame, title: "Big Flavour", text: "Sauces and fillings loaded to the brim — every slider hits hard." },
+  { icon: Flame, title: "Slidin' Deliciously", text: "Sauces and fillings loaded to the brim — every slider hits hard." },
   { icon: Clock, title: "Made-To-Order, Quick", text: "Fresh off the grill when you order. Never sitting under a heat lamp." },
   { icon: BadgeIndianRupee, title: "Fair Prices", text: "Honest food at honest prices. Sliders from just ₹139." },
 ];
@@ -37,7 +37,7 @@ export default function Home() {
               <span style={{ color: "var(--goat-orange)" }}>Of All Time</span>
             </h1>
             <p className="mt-4 text-lg md:text-xl max-w-md" style={{ color: "var(--goat-cream)" }} data-testid="hero-subtext">
-              Fresh, made-to-order and quick. Big flavour, fair prices — delivered straight to your door.
+              Slidin' Deliciously — fresh, made-to-order and quick, delivered straight to your door.
             </p>
             <div className="mt-7 flex flex-wrap gap-4">
               <Link
@@ -66,7 +66,7 @@ export default function Home() {
         <div className="ticker-track">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex shrink-0 items-center">
-              {["Fresh • Made-To-Order • Quick", "Sliders From Just ₹139", "Big Flavour, Fair Prices", "Party Crates For Your Crew"].map((msg) => (
+              {["Fresh • Made-To-Order • Quick", "Sliders From Just ₹139", "Slidin' Deliciously", "Party Crates For Your Crew"].map((msg) => (
                 <span key={msg} className="flex items-center font-display uppercase text-base md:text-lg tracking-wide whitespace-nowrap" style={{ color: "var(--goat-white)" }}>
                   <span className="px-6">{msg}</span>
                   <span style={{ color: "var(--goat-yellow)" }}>★</span>
@@ -78,7 +78,7 @@ export default function Home() {
       </div>
 
       {/* Our Story */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24" data-testid="story-section">
+      <section id="story" className="scroll-mt-24 max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24" data-testid="story-section">
         <span className="badge-sticker inline-block px-5 py-2 text-sm font-semibold uppercase tracking-widest mb-6" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)" }} data-testid="story-badge">
           Our Story
         </span>
@@ -124,8 +124,44 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Video feature */}
+      <section className="py-16" data-testid="video-section">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-10 items-center">
+          <div className="order-2 md:order-1">
+            <span className="badge-sticker inline-block px-5 py-2 text-sm font-semibold uppercase tracking-widest mb-6" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)" }} data-testid="video-badge">
+              Straight From The Grill
+            </span>
+            <h2 className="text-4xl md:text-5xl uppercase" style={{ color: "var(--goat-green)" }} data-testid="video-heading">
+              Watch The Cheese Pull
+            </h2>
+            <p className="mt-6 text-lg md:text-xl" style={{ color: "var(--goat-green)" }} data-testid="video-text">
+              Soft toasted pav, homemade sauces and a generous layer of molten cheese — this is what every GOAT slider looks like fresh off the grill.
+            </p>
+            <Link
+              to="/order"
+              className="sticker-btn inline-block mt-8 px-7 py-4 font-display uppercase text-base"
+              style={{ background: "var(--goat-orange)", color: "var(--goat-white)" }}
+              data-testid="video-order-btn"
+            >
+              Taste It Yourself
+            </Link>
+          </div>
+          <div className="order-1 md:order-2 sticker-card sticker-card-orange overflow-hidden p-0 mx-auto w-full max-w-sm">
+            <video
+              src="/assets/goat-video.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-auto block"
+              data-testid="brand-video"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Tabbed menu — like Good Flippin' */}
-      <section className="py-16" style={{ background: "var(--goat-green)" }} data-testid="home-menu-section">
+      <section id="menu" className="scroll-mt-24 py-16" style={{ background: "var(--goat-green)" }} data-testid="home-menu-section">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="text-center mb-10">
             <h2 className="text-4xl md:text-5xl uppercase" style={{ color: "var(--goat-cream)" }} data-testid="home-menu-heading">
@@ -240,23 +276,55 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 py-20" data-testid="home-cta-section">
-        <div className="sticker-card sticker-card-orange p-10 md:p-14 text-center" style={{ background: "var(--goat-yellow)" }}>
-          <h2 className="text-4xl md:text-5xl uppercase" style={{ color: "var(--goat-green)" }} data-testid="home-cta-heading">
-            Craving a slider?
-          </h2>
-          <p className="mt-4 text-lg md:text-xl" style={{ color: "var(--goat-green)" }}>
-            Order now — fresh off the grill, quick to your door.
-          </p>
-          <Link
-            to="/order"
-            className="sticker-btn inline-block mt-8 px-8 py-4 font-display uppercase text-base"
-            style={{ background: "var(--goat-orange)", color: "var(--goat-white)" }}
-            data-testid="home-cta-order-btn"
-          >
-            Place Your Order
-          </Link>
+      {/* Contact Us */}
+      <section id="contact" className="scroll-mt-24 max-w-7xl mx-auto px-4 md:px-8 py-20" data-testid="contact-section">
+        <div className="grid md:grid-cols-2 gap-8 items-stretch">
+          <div className="sticker-card p-8 md:p-10 flex flex-col justify-center" style={{ background: "var(--goat-green)" }}>
+            <h2 className="text-4xl md:text-5xl uppercase" style={{ color: "var(--goat-cream)" }} data-testid="contact-heading">
+              Contact Us
+            </h2>
+            <p className="mt-4 text-lg md:text-xl" style={{ color: "var(--goat-cream)" }} data-testid="contact-text">
+              Craving a slider, planning a party crate, or just want to say hi? We're online-only for now — every order goes straight from our grill to your door.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <a
+                href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi GOAT Sliders! I'd like to order.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sticker-btn px-6 py-4 flex items-center justify-center gap-3 font-semibold uppercase text-sm"
+                style={{ background: "var(--goat-orange)", color: "var(--goat-white)", borderColor: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-white)" }}
+                data-testid="contact-whatsapp-btn"
+                aria-label="Chat on WhatsApp"
+              >
+                <MessageCircle size={20} /> {CONTACT.whatsappDisplay}
+              </a>
+              <a
+                href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
+                className="sticker-btn px-6 py-4 flex items-center justify-center gap-3 font-semibold uppercase text-sm"
+                style={{ background: "var(--goat-yellow)", color: "var(--goat-green)", borderColor: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-white)" }}
+                data-testid="contact-call-btn"
+                aria-label="Call us"
+              >
+                <Phone size={20} /> {CONTACT.phone}
+              </a>
+            </div>
+          </div>
+          <div className="sticker-card sticker-card-orange p-8 md:p-10 text-center flex flex-col justify-center" style={{ background: "var(--goat-yellow)" }} data-testid="home-cta-card">
+            <h3 className="text-3xl md:text-4xl uppercase" style={{ color: "var(--goat-green)" }} data-testid="home-cta-heading">
+              Craving a slider?
+            </h3>
+            <p className="mt-4 text-lg md:text-xl" style={{ color: "var(--goat-green)" }}>
+              Order now — fresh off the grill, quick to your door.
+            </p>
+            <Link
+              to="/order"
+              className="sticker-btn inline-block mt-8 px-8 py-4 font-display uppercase text-base"
+              style={{ background: "var(--goat-orange)", color: "var(--goat-white)" }}
+              data-testid="home-cta-order-btn"
+            >
+              Place Your Order
+            </Link>
+          </div>
         </div>
       </section>
     </div>
