@@ -59,9 +59,9 @@ export const MENU = {
 export const ALL_ITEMS = Object.values(MENU).flatMap((s) => s.items);
 
 export const IMAGES = {
-  hero: "https://images.unsplash.com/photo-1596662951482-0c4ba74a6df6?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
-  veg: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
-  chicken: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+  hero: "/assets/italian-cheese-melt.png",
+  veg: "/assets/italian-cheese-melt.png",
+  chicken: "/assets/chicken-cheese-melt.png",
   fries: "https://images.unsplash.com/photo-1598679253544-2c97992403ea?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
   nachos: "https://images.unsplash.com/photo-1761315412554-ca6156afee65?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
   dessert: "https://images.unsplash.com/photo-1654796605330-8a1248a2cb07?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
