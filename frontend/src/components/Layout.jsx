@@ -64,25 +64,29 @@ export const Layout = ({ children }) => {
     <div className="min-h-screen" style={{ background: "var(--goat-cream)" }}>
       <header className="sticky top-0 z-50" style={{ background: "var(--goat-cream)", borderBottom: "3px solid var(--goat-green)" }}>
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between py-3">
-          <Link to="/" data-testid="header-logo-link" aria-label="GOAT Sliders home">
-            <img src="/assets/logo.png" alt="GOAT Sliders" className="h-16 md:h-20 w-auto" style={{ mixBlendMode: "multiply" }} data-testid="header-logo" />
-          </Link>
+          <div className="flex items-center gap-5">
+            <Link to="/" data-testid="header-logo-link" aria-label="GOAT Sliders home">
+              <img src="/assets/logo.png" alt="GOAT Sliders" className="h-16 md:h-20 w-auto" style={{ mixBlendMode: "multiply" }} data-testid="header-logo" />
+            </Link>
+            <nav className="hidden lg:flex items-center gap-2" data-testid="header-nav-left">
+              {NAV.map((n) => (
+                <HashLink
+                  key={n.to}
+                  to={n.to}
+                  data-testid={`nav-left-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
+                  className={({ isActive }) =>
+                    `px-4 py-2 rounded-full font-medium uppercase tracking-wide text-sm transition-colors ${
+                      isActive ? "text-white" : "hover:text-white"
+                    }`
+                  }
+                  style={({ isActive }) => navLinkStyle(isActive)}
+                >
+                  {n.label}
+                </HashLink>
+              ))}
+            </nav>
+          </div>
           <nav className="hidden md:flex items-center gap-2" data-testid="header-nav">
-            {NAV.map((n) => (
-              <HashLink
-                key={n.to}
-                to={n.to}
-                data-testid={`nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
-                className={({ isActive }) =>
-                  `px-4 py-2 rounded-full font-medium uppercase tracking-wide text-sm transition-colors ${
-                    isActive ? "text-white" : "hover:text-white"
-                  }`
-                }
-                style={({ isActive }) => navLinkStyle(isActive)}
-              >
-                {n.label}
-              </HashLink>
-            ))}
             <HashLink
               to="/order"
               data-testid="nav-order-now"
