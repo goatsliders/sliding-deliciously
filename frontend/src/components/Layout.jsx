@@ -132,6 +132,9 @@ export const Layout = ({ children }) => {
             <p className="mt-2 text-sm" style={{ color: "var(--goat-yellow)" }}>
               goatsliders.com
             </p>
+            <p className="mt-1 text-sm" style={{ color: "var(--goat-cream)" }} data-testid="footer-fssai">
+              FSSAI Lic. No.: 22726692000991
+            </p>
           </div>
           <div className="flex gap-3">
             <a
