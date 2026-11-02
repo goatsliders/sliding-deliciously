@@ -1,0 +1,199 @@
+{
+  "build_manifest": {
+    "direction": {
+      "app_type": "restaurant-food landing site",
+      "ambition": "A3 EXPRESSIVE",
+      "mode": "light",
+      "rail": "order",
+      "spine": ["Hero", "Our Story", "Menu", "Contact Us", "Place Your Order"],
+      "name": "GOAT Sliders",
+      "tone": "playful bold sticker-fast-food aesthetic, youthful, fun, punchy",
+      "axes": ["fun", "bold", "appetizing"]
+    },
+    "tone_tokens": {
+      "fonts": {
+        "display": "Archivo Black",
+        "body": "Oswald Extra Light"
+      },
+      "colors": {
+        "primary": "#024423",
+        "secondary": "#FE5E09",
+        "accent": "#FECC06",
+        "background": "#FFF7E8",
+        "contrast": "#FFFFFF"
+      },
+      "spacing": "generous padding, p-6 or p-8 inside cards to avoid thick border collision",
+      "border_radius": "rounded-2xl to rounded-full for badges",
+      "shadows": "thick sharp outlines, non-blurred drop shadows (e.g. 4px 4px 0px #024423) for sticker effect"
+    },
+    "conversion_wiring": {
+      "primary_action": "whatsapp",
+      "controls": [
+        {
+          "type": "whatsapp_button",
+          "location": "Sticky Header, Contact Page",
+          "action": "Opens WhatsApp with pre-filled message"
+        },
+        {
+          "type": "phone_call",
+          "location": "Sticky Header, Contact Page",
+          "action": "Initiates phone call"
+        },
+        {
+          "type": "order_form",
+          "location": "Place Your Order page",
+          "fields": ["items", "quantities", "name", "phone", "address"],
+          "action": "Formats order details and opens WhatsApp"
+        }
+      ]
+    },
+    "content_slots": [
+      {
+        "slot": "brand_name",
+        "text": "GOAT Sliders",
+        "source": "brief"
+      },
+      {
+        "slot": "differentiator",
+        "text": "Fresh, made-to-order, quick; Big flavour, fair prices",
+        "source": "brief"
+      },
+      {
+        "slot": "story_text",
+        "text": "Honest, fresh made-to-order sliders. Big flavour, fair prices. We are an online-only delivery brand bringing the best sliders to your door.",
+        "source": "brief"
+      },
+      {
+        "slot": "menu_veg",
+        "text": "Paneer Cheese Pull ₹139, Chilli Paneer ₹149, Piri Piri Paneer ₹155, Cheesy Pav Bhaji ₹158, Paneer Tikka ₹180, Cheesy Corn & Palak ₹165, Tomato & Cheese ₹144, Paneer Makhni ₹199, Italian Pizza ₹185, Korean Kimchi ₹155",
+        "source": "answer"
+      },
+      {
+        "slot": "menu_non_veg",
+        "text": "Cheesy Chicken ₹220, Cheesy Egg ₹210, Butter Chicken ₹230, Cheesy Chicken Tikka ₹255, Chicken Keema ₹250, Mutton Keema ₹280",
+        "source": "answer"
+      },
+      {
+        "slot": "menu_sides",
+        "text": "Fries (salted/piri piri) S₹99/M₹135/L₹169, Baked Cheesy Nachos S₹110/M₹160/L₹190",
+        "source": "answer"
+      },
+      {
+        "slot": "menu_dessert",
+        "text": "Brownie w/ Hot Chocolate Sauce ₹260, Brownie w/ Ice Cream ₹280",
+        "source": "answer"
+      },
+      {
+        "slot": "menu_drinks",
+        "text": "OG Cold Coffee ₹120, Cold Coffee w/ Ice Cream ₹150, Vietnamese Cold Coffee ₹155, Vanilla Cold Brew ₹140, Fizzy Cranberry Brew ₹175, Cold Drinks MRP",
+        "source": "answer"
+      }
+    ],
+    "fabrication_guardrails": [
+      "Do not add fake reviews, testimonials, or ratings.",
+      "Do not use the word 'burgers', only use 'sliders'.",
+      "Do not add generic corporate facts, awards, or founding years.",
+      "Do not add physical restaurant addresses (online-only delivery brand)."
+    ],
+    "locale": {
+      "language": "en-IN",
+      "currency": "₹"
+    },
+    "image_urls": [
+      {
+        "category": "logo",
+        "description": "Original GOAT Sliders sticker-style logo",
+        "url": "/assets/logo.png"
+      },
+      {
+        "category": "hero_slider",
+        "description": "Delicious slider burger for hero section",
+        "url": "https://images.unsplash.com/photo-1596662951482-0c4ba74a6df6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHw0fHxkZWxpY2lvdXMlMjBzbGlkZXIlMjBidXJnZXJ8ZW58MHx8fHwxNzkzNjIzMTQ1fDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "veg_slider",
+        "description": "Veg slider / Paneer slider representation",
+        "url": "https://images.unsplash.com/photo-1565299507177-b0ac66763828?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwxfHxkZWxpY2lvdXMlMjBzbGlkZXIlMjBidXJnZXJ8ZW58MHx8fHwxNzkzNjIzMTQ1fDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "chicken_slider",
+        "description": "Chicken slider",
+        "url": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwxfHxjaGlja2VuJTIwc2xpZGVyfGVufDB8fHx8MTc5MzYyMzE0NXww&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "fries",
+        "description": "French fries side",
+        "url": "https://images.unsplash.com/photo-1598679253544-2c97992403ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHw0fHxmcmVuY2glMjBmcmllc3xlbnwwfHx8fDE3OTM2MjMxNDV8MA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "nachos",
+        "description": "Baked cheesy nachos",
+        "url": "https://images.unsplash.com/photo-1761315412554-ca6156afee65?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxjaGVlc3klMjBuYWNob3N8ZW58MHx8fHwxNzkzNjIzMTQ1fDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "dessert",
+        "description": "Brownie with ice cream",
+        "url": "https://images.unsplash.com/photo-1654796605330-8a1248a2cb07?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxicm93bmllJTIwd2l0aCUyMGljZSUyMGNyZWFtfGVufDB8fHx8MTc5MzYyMzE0NXww&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "drinks",
+        "description": "Cold coffee glass",
+        "url": "https://images.unsplash.com/photo-1562447457-579fc34967fb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHw0fHxpY2VkJTIwY29mZmVlJTIwZ2xhc3N8ZW58MHx8fHwxNzkzNjIzMTQ1fDA&ixlib=rb-4.1.0&q=85"
+      }
+    ]
+  },
+  "typography": {
+    "heading_font": "Archivo Black",
+    "body_font": "Oswald Extra Light",
+    "scale": {
+      "h1": "text-5xl md:text-6xl tracking-tighter uppercase",
+      "h2": "text-4xl md:text-5xl tracking-tight uppercase",
+      "h3": "text-2xl md:text-3xl tracking-tight uppercase",
+      "body": "text-base md:text-lg leading-relaxed font-light",
+      "labels": "text-sm uppercase tracking-widest font-bold"
+    }
+  },
+  "colors": {
+    "primary": "#024423",
+    "secondary": "#FE5E09",
+    "accent": "#FECC06",
+    "background": "#FFF7E8",
+    "contrast": "#FFFFFF",
+    "text": "#024423",
+    "text_muted": "#FE5E09"
+  },
+  "visual_enhancers": {
+    "surfaces": "No complete transparent background in headers, overlays, or any surface that has content under it. Use solid Pure White or Warm Cream.",
+    "borders": "Thick solid Forest Green (#024423) or Pure White (#FFFFFF) borders (2px to 4px) to create a sticker-like appearance.",
+    "shadows": "Solid, non-blurred offset shadows (e.g., 4px 4px 0px #024423 or #FE5E09) for neo-brutalist / sticker aesthetic.",
+    "shapes": "Playful badge/ribbon shapes, rounded-2xl or rounded-full corners.",
+    "textures": "Clean, solid colors to emulate vector stickers; minimal grain or noise to keep it fresh and pop."
+  },
+  "grids_layouts": {
+    "container": "Max-w-7xl mx-auto px-4 md:px-8",
+    "menu_grid": "Bento-style or card grid, 1 col on mobile, 2-3 cols on desktop. Cards should have thick borders and offset solid shadows.",
+    "spacing": "Generous padding (p-6, p-8) within cards to prevent text collision with thick borders. Section spacing (py-16, py-24)."
+  },
+  "motion": {
+    "hover": "Slight lift (-translate-y-1) and shadow expansion to emphasize sticker pop.",
+    "click": "Scale down (scale-95) for tactile feedback.",
+    "entrance": "Staggered fade-up for menu items."
+  },
+  "accessibility": {
+    "contrast": "Ensure Oswald body text is readable against Warm Cream background by using Forest Green for text. Vibrant Orange buttons must have Pure White or Forest Green text for high contrast.",
+    "focus": "Thick Golden Yellow or Vibrant Orange focus rings.",
+    "aria": "Include descriptive aria-labels for WhatsApp/Call buttons."
+  },
+  "instructions_to_main_agent": "The visual source of truth is detailed in this build manifest based on the user's explicit choices. Build a 4-page React app (.js not .tsx files): Our Story, Menu, Contact Us, Place Your Order. Use the attached original logo at /assets/logo.png in the sticky header. The product must ALWAYS be called 'sliders', never 'burgers'. Implement a bold sticker-fast-food aesthetic with thick outlines, offset solid shadows, and Archivo Black for uppercase headings. Oswald Extra Light for body text. Warm Cream (#FFF7E8) is the main background. Ensure WhatsApp and Phone CTAs are prominent. Do not invent any extra content, reviews, or awards. For images, use the provided curated Unsplash URLs.",
+  "GENERAL_UI_UX_DESIGN_GUIDELINES": [
+    "All interactive and key informational elements MUST include a `data-testid` attribute to facilitate robust automated testing.",
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Create depth through layered design elements with z-index hierarchy, specifically offset solid shadows for the sticker aesthetic.",
+    "DO NOT use complete `transparent` background in header, overlays, any surface that has content under it. Example: Dropdown with transparent background.",
+    "You MUST NOT apply universal transition. Eg: `transition: all`.",
+    "You MUST NOT center align the app container, ie do not add `.App { text-align: center; }`.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Prioritize using pre-existing components from src/components/ui when applicable."
+  ]
+}

@@ -1,0 +1,40 @@
+# GOAT Sliders — PRD
+
+## Original Problem Statement
+Food brand website for "GOAT Sliders" (goatsliders.com). Brand palette: Forest Green #024423, Vibrant Orange #FE5E09, Golden Yellow #FECC06, Warm Cream #FFF7E8, Pure White #FFFFFF. Fonts: Archivo Black (display), Oswald Extra Light (body). Original sticker logo provided by owner. Product is SLIDERS, never burgers.
+
+## User Personas
+- Young crowds and students (quick meals)
+- Foodies and slider lovers
+- Offices and party orders
+- Families and groups
+
+## Core Requirements (static)
+- 4 pages: Our Story, Menu, Contact Us, Place Your Order
+- Menu front and center on home page
+- Full menu with ₹ prices (veg 10, non-veg 6, sides, dessert, drinks)
+- WhatsApp button, phone call button, contact/order form
+- Online-only delivery brand (India)
+- Differentiator: Fresh, made-to-order, quick; big flavour, fair prices
+
+## Architecture
+- React frontend (CRA + Tailwind + shadcn), FastAPI backend, MongoDB
+- Pages: / (Our Story home with menu section), /menu, /contact, /order
+- Backend: POST/GET /api/orders, POST/GET /api/enquiries
+- Order flow: cart → details form → saved to MongoDB → opens WhatsApp with formatted order
+- Logo at /frontend/public/assets/logo.png (owner's original)
+
+## Implemented
+- 2026-11-02: Full 4-page site with sticker-fast-food design (thick outlines, offset shadows), brand palette + fonts, full menu data, home page with menu above fold, menu page with all sections, contact page (form → /api/enquiries + WhatsApp + call buttons), order page (cart + form → /api/orders + WhatsApp handoff). Backend order/enquiry endpoints verified via curl. E2E order flow and contact form verified via screenshots (desktop + mobile).
+
+## Pending / Placeholders
+- Real WhatsApp number and phone number (currently placeholder +91 99999 99999 in /app/frontend/src/data/menu.js CONTACT)
+- goatsliders.com custom domain not yet connected
+- SEO meta tags not yet added
+
+## Backlog
+- P0: Replace placeholder phone/WhatsApp with real numbers
+- P1: SEO setup (meta, OG tags, sitemap) for goatsliders.com
+- P1: Custom domain connection
+- P2: Party/bulk order section
+- P2: Delivery app links (Swiggy/Zomato) when live

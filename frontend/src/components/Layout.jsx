@@ -1,0 +1,118 @@
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { Menu as MenuIcon, X, Phone, MessageCircle } from "lucide-react";
+import { CONTACT } from "@/data/menu";
+
+const NAV = [
+  { to: "/", label: "Our Story", end: true },
+  { to: "/menu", label: "Menu" },
+  { to: "/contact", label: "Contact Us" },
+  { to: "/order", label: "Place Your Order" },
+];
+
+export const Layout = ({ children }) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen" style={{ background: "var(--goat-cream)" }}>
+      <header className="sticky top-0 z-50" style={{ background: "var(--goat-cream)", borderBottom: "3px solid var(--goat-green)" }}>
+        <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between py-3">
+          <Link to="/" data-testid="header-logo-link" aria-label="GOAT Sliders home">
+            <img src="/assets/logo.png" alt="GOAT Sliders" className="h-14 md:h-16 w-auto" data-testid="header-logo" />
+          </Link>
+          <nav className="hidden md:flex items-center gap-2" data-testid="header-nav">
+            {NAV.map((n) => (
+              <NavLink
+                key={n.to}
+                to={n.to}
+                end={n.end}
+                data-testid={`nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
+                className={({ isActive }) =>
+                  `px-4 py-2 rounded-full font-medium uppercase tracking-wide text-sm transition-colors ${
+                    isActive
+                      ? "text-white"
+                      : "hover:text-white"
+                  }`
+                }
+                style={({ isActive }) => ({
+                  background: isActive ? "var(--goat-orange)" : "transparent",
+                  color: isActive ? "var(--goat-white)" : "var(--goat-green)",
+                  border: "2.5px solid var(--goat-green)",
+                })}
+              >
+                {n.label}
+              </NavLink>
+            ))}
+          </nav>
+          <button
+            className="md:hidden p-2"
+            onClick={() => setOpen(!open)}
+            data-testid="mobile-menu-toggle"
+            aria-label="Toggle menu"
+          >
+            {open ? <X size={28} color="#024423" /> : <MenuIcon size={28} color="#024423" />}
+          </button>
+        </div>
+        {open && (
+          <nav className="md:hidden px-4 pb-4 flex flex-col gap-2" data-testid="mobile-nav" style={{ background: "var(--goat-cream)" }}>
+            {NAV.map((n) => (
+              <NavLink
+                key={n.to}
+                to={n.to}
+                end={n.end}
+                onClick={() => setOpen(false)}
+                data-testid={`mobile-nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
+                className="px-4 py-3 rounded-full font-medium uppercase tracking-wide text-sm"
+                style={({ isActive }) => ({
+                  background: isActive ? "var(--goat-orange)" : "var(--goat-white)",
+                  color: isActive ? "var(--goat-white)" : "var(--goat-green)",
+                  border: "2.5px solid var(--goat-green)",
+                })}
+              >
+                {n.label}
+              </NavLink>
+            ))}
+          </nav>
+        )}
+      </header>
+
+      <main>{children}</main>
+
+      <footer className="mt-20" style={{ background: "var(--goat-green)" }} data-testid="site-footer">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
+          <img src="/assets/logo.png" alt="GOAT Sliders" className="h-20 w-auto" data-testid="footer-logo" />
+          <div className="text-center md:text-left">
+            <p className="text-lg" style={{ color: "var(--goat-cream)" }}>
+              Fresh, made-to-order sliders. Big flavour, fair prices.
+            </p>
+            <p className="mt-2 text-sm" style={{ color: "var(--goat-yellow)" }}>
+              goatsliders.com
+            </p>
+          </div>
+          <div className="flex gap-3">
+            <a
+              href={`https://wa.me/${CONTACT.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sticker-btn px-5 py-3 flex items-center gap-2 font-semibold uppercase text-sm"
+              style={{ background: "var(--goat-orange)", color: "var(--goat-white)", borderColor: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-white)" }}
+              data-testid="footer-whatsapp-btn"
+              aria-label="Chat on WhatsApp"
+            >
+              <MessageCircle size={18} /> WhatsApp
+            </a>
+            <a
+              href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
+              className="sticker-btn px-5 py-3 flex items-center gap-2 font-semibold uppercase text-sm"
+              style={{ background: "var(--goat-yellow)", color: "var(--goat-green)", borderColor: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-white)" }}
+              data-testid="footer-call-btn"
+              aria-label="Call us"
+            >
+              <Phone size={18} /> Call
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
