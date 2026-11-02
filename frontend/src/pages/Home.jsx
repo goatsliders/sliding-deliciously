@@ -102,25 +102,18 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mt-10 max-w-3xl space-y-4">
-          <p className="text-lg md:text-xl" style={{ color: "var(--goat-green)" }} data-testid="story-text-4">
-            At G.O.A.T Sliders, every recipe is created with attention to the little things that make food enjoyable. Soft, toasted pav, flavourful fillings, homemade sauces and generous amounts of cheese form the heart of our sliders. From the first bite to that satisfying cheese pull, every element has a role to play.
+        <div className="mt-10 max-w-3xl">
+          <p className="text-lg md:text-xl" style={{ color: "var(--goat-green)" }} data-testid="story-teaser">
+            Soft toasted pav, flavourful fillings, homemade sauces and generous amounts of cheese — small bites, never small flavours.
           </p>
-          <p className="text-lg md:text-xl" style={{ color: "var(--goat-green)" }} data-testid="story-text-5">
-            The menu brings together Indian comfort food and global inspirations. There is the familiar goodness of Cheesy Pav Bhaji and Paneer Tikka Sliders, the Italian-inspired flavours of Pizza Sliders and the bold taste of Korean Kimchi Sliders. For those who enjoy meatier flavours, options such as Butter Chicken, Chicken Keema and Mutton Keema Sliders add another dimension to the experience.
-          </p>
-          <p className="text-lg md:text-xl" style={{ color: "var(--goat-green)" }} data-testid="story-text-6">
-            The experience doesn't end with sliders. Crispy fries, baked cheesy nachos and indulgent brownies make it easy to turn a quick snack into a complete food feast.
-          </p>
-        </div>
-
-        <div className="mt-10 sticker-card p-8 md:p-10" style={{ background: "var(--goat-yellow)" }} data-testid="story-goat-card">
-          <p className="text-lg md:text-xl" style={{ color: "var(--goat-green)" }} data-testid="story-text-7">
-            The name G.O.A.T stands for <span className="font-display">Greatest of All Times</span>. It's a playful expression of the ambition behind the brand: to create food that people remember, recommend and crave again.
-          </p>
-          <p className="mt-4 font-display text-xl md:text-2xl uppercase" style={{ color: "var(--goat-orange)" }} data-testid="story-text-8">
-            Born from a simple desire to do something different, G.O.A.T Sliders is all about creative combinations, homemade flavours and plenty of cheese.
-          </p>
+          <Link
+            to="/story"
+            className="sticker-btn inline-block mt-6 px-7 py-4 font-display uppercase text-base"
+            style={{ background: "var(--goat-orange)", color: "var(--goat-white)" }}
+            data-testid="story-read-more-btn"
+          >
+            Read Our Full Story
+          </Link>
         </div>
       </section>
 
