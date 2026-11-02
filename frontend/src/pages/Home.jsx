@@ -30,7 +30,7 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-4 md:px-8 pt-12 md:pt-20 pb-16 grid md:grid-cols-2 gap-10 items-center" data-testid="hero-section">
         <div>
           <span className="badge-sticker inline-block px-5 py-2 text-sm font-semibold uppercase tracking-widest mb-6" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)" }} data-testid="hero-badge">
-            Sliders, not burgers
+            The GOAT of Sliders
           </span>
           <h1 className="text-5xl md:text-7xl uppercase leading-none tracking-tighter" style={{ color: "var(--goat-green)" }} data-testid="hero-heading">
             The Greatest Sliders<br />
@@ -102,10 +102,10 @@ export default function Home() {
               Our Story
             </span>
             <h2 className="text-4xl md:text-5xl uppercase" style={{ color: "var(--goat-green)" }} data-testid="story-heading">
-              Sliders. Not Burgers.
+              Sliders, Done Right.
             </h2>
             <p className="mt-6 text-lg md:text-xl" style={{ color: "var(--goat-green)" }} data-testid="story-text-1">
-              GOAT Sliders started with one stubborn idea: the humble slider deserves better. Not a mini burger — a proper slider, built its own way, loaded with fillings that actually taste of something.
+              GOAT Sliders started with one stubborn idea: the humble slider deserves better. A proper slider, built its own way, loaded with fillings that actually taste of something.
             </p>
             <p className="mt-4 text-lg md:text-xl" style={{ color: "var(--goat-green)" }} data-testid="story-text-2">
               Everything is made fresh, to order, and out the door quick. We're online-only for now, which means every order goes straight from our grill to your door — no compromises, no heat lamps.
