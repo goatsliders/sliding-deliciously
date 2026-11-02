@@ -10,7 +10,7 @@ export const MENU = {
       { name: "Cheesy Corn & Palak", price: 165 },
       { name: "Tomato & Cheese", price: 144 },
       { name: "Paneer Makhni", price: 199 },
-      { name: "Italian Pizza", price: 185 },
+      { name: "Italian Cheese Melt", price: 185 },
       { name: "Korean Kimchi", price: 155 },
     ],
   },
