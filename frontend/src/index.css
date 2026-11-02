@@ -96,6 +96,22 @@
     }
 }
 
+@layer components {
+    .ticker-track {
+        display: flex;
+        width: max-content;
+        animation: ticker-scroll 22s linear infinite;
+    }
+    @keyframes ticker-scroll {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
+}
+
 @layer base {
     [data-debug-wrapper="true"] {
         display: contents !important;

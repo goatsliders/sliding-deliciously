@@ -61,6 +61,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Ticker */}
+      <div className="overflow-hidden py-3" style={{ background: "var(--goat-orange)", borderTop: "3px solid var(--goat-green)", borderBottom: "3px solid var(--goat-green)" }} data-testid="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0 items-center">
+              {["Fresh • Made-To-Order • Quick", "Sliders From Just ₹139", "Big Flavour, Fair Prices", "Party Crates For Your Crew"].map((msg) => (
+                <span key={msg} className="flex items-center font-display uppercase text-base md:text-lg tracking-wide whitespace-nowrap" style={{ color: "var(--goat-white)" }}>
+                  <span className="px-6">{msg}</span>
+                  <span style={{ color: "var(--goat-yellow)" }}>★</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Story split — accent panel + photo */}
       <section className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-0 items-stretch" data-testid="story-section">
         <div className="p-10 md:p-14 flex flex-col justify-center rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none" style={{ background: "var(--goat-orange)" }}>
