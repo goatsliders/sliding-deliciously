@@ -43,7 +43,7 @@ export const Layout = ({ children }) => {
       <header className="sticky top-0 z-50" style={{ background: "var(--goat-cream)", borderBottom: "3px solid var(--goat-green)" }}>
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between py-3">
           <Link to="/" data-testid="header-logo-link" aria-label="GOAT Sliders home">
-            <img src="/assets/logo.png" alt="GOAT Sliders" className="h-12 md:h-14 w-auto" style={{ mixBlendMode: "multiply" }} data-testid="header-logo" />
+            <img src="/assets/logo.png" alt="GOAT Sliders" className="h-16 md:h-20 w-auto" style={{ mixBlendMode: "multiply" }} data-testid="header-logo" />
           </Link>
           <nav className="hidden md:flex items-center gap-2" data-testid="header-nav">
             {NAV.filter((n) => n.to !== "/order").map((n) => (
@@ -118,7 +118,7 @@ export const Layout = ({ children }) => {
 
       <footer className="mt-20" style={{ background: "var(--goat-green)" }} data-testid="site-footer">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
-          <img src="/assets/logo.png" alt="GOAT Sliders" className="h-20 w-auto bg-white rounded-2xl p-2" data-testid="footer-logo" />
+          <img src="/assets/logo.png" alt="GOAT Sliders" className="h-28 w-auto bg-white rounded-2xl p-2" data-testid="footer-logo" />
           <div className="text-center md:text-left">
             <p className="text-lg" style={{ color: "var(--goat-cream)" }}>
               Fresh, made-to-order sliders. Big flavour, fair prices.

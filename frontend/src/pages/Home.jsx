@@ -202,7 +202,7 @@ export default function Home() {
           </div>
           <div className="relative">
             <div className="sticker-card overflow-hidden p-0" style={{ borderColor: "var(--goat-white)", boxShadow: "6px 6px 0px var(--goat-orange)" }}>
-              <img src={IMAGES.chicken} alt="Party crate of GOAT sliders" className="w-full h-80 object-cover" data-testid="party-image" />
+              <img src={IMAGES.party} alt="Party crate of GOAT sliders" className="w-full h-80 object-cover" data-testid="party-image" />
             </div>
             <span className="badge-sticker absolute -bottom-4 left-6 px-4 py-2 font-display uppercase text-sm -rotate-3" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)" }} data-testid="party-quote-badge">
               Custom quotes for 10+ people
