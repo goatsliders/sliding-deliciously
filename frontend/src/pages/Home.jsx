@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Flame, Clock, BadgeIndianRupee, ArrowRight } from "lucide-react";
 import { MENU, IMAGES, CONTACT } from "@/data/menu";
@@ -8,108 +9,131 @@ const WHY = [
   { icon: BadgeIndianRupee, title: "Fair Prices", text: "Honest food at honest prices. Sliders from just ₹139." },
 ];
 
-const MenuList = ({ section, testid }) => (
-  <div className="sticker-card p-6" data-testid={testid}>
-    <h3 className="text-2xl uppercase mb-4" style={{ color: "var(--goat-green)" }}>{section.title}</h3>
-    <ul className="space-y-3">
-      {section.items.slice(0, 5).map((item) => (
-        <li key={item.name} className="flex items-baseline justify-between gap-3" data-testid={`home-menu-item-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
-          <span className="text-base md:text-lg" style={{ color: "var(--goat-green)" }}>{item.name}</span>
-          <span className="flex-1 border-b-2 border-dotted" style={{ borderColor: "var(--goat-orange)" }} />
-          <span className="font-display text-lg" style={{ color: "var(--goat-orange)" }}>₹{item.price}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
-);
+const TABS = [
+  { key: "veg", label: "Veg Sliders" },
+  { key: "nonVeg", label: "Non-Veg Sliders" },
+  { key: "sides", label: "Sides" },
+  { key: "dessert", label: "Dessert" },
+  { key: "drinks", label: "Drinks" },
+];
 
 export default function Home() {
+  const [tab, setTab] = useState("veg");
+  const active = MENU[tab];
+
   return (
     <div data-testid="home-page">
-      {/* Hero */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 pt-12 md:pt-20 pb-16 grid md:grid-cols-2 gap-10 items-center" data-testid="hero-section">
-        <div>
-          <span className="badge-sticker inline-block px-5 py-2 text-sm font-semibold uppercase tracking-widest mb-6" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)" }} data-testid="hero-badge">
-            The GOAT of Sliders
-          </span>
-          <h1 className="text-5xl md:text-7xl uppercase leading-none tracking-tighter" style={{ color: "var(--goat-green)" }} data-testid="hero-heading">
-            The Greatest Sliders<br />
-            <span style={{ color: "var(--goat-orange)" }}>Of All Time</span>
-          </h1>
-          <p className="mt-6 text-lg md:text-xl max-w-md" style={{ color: "var(--goat-green)" }} data-testid="hero-subtext">
-            Fresh, made-to-order and quick. Big flavour, fair prices — delivered straight to your door.
+      {/* Hero — full width photo with dark overlay */}
+      <section className="relative" data-testid="hero-section">
+        <div className="relative h-[70vh] md:h-[85vh] overflow-hidden">
+          <img src={IMAGES.hero} alt="GOAT slider" className="absolute inset-0 w-full h-full object-cover" data-testid="hero-image" />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(2,68,35,0.85), rgba(2,68,35,0.25) 55%, rgba(0,0,0,0.15))" }} />
+          <div className="relative max-w-7xl mx-auto px-4 md:px-8 h-full flex flex-col justify-end pb-14 md:pb-20">
+            <span className="badge-sticker inline-block w-fit px-5 py-2 text-sm font-semibold uppercase tracking-widest mb-5" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)" }} data-testid="hero-badge">
+              The GOAT of Sliders
+            </span>
+            <h1 className="text-5xl md:text-7xl uppercase leading-none tracking-tighter" style={{ color: "var(--goat-cream)" }} data-testid="hero-heading">
+              The Greatest Sliders<br />
+              <span style={{ color: "var(--goat-orange)" }}>Of All Time</span>
+            </h1>
+            <p className="mt-4 text-lg md:text-xl max-w-md" style={{ color: "var(--goat-cream)" }} data-testid="hero-subtext">
+              Fresh, made-to-order and quick. Big flavour, fair prices — delivered straight to your door.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-4">
+              <Link
+                to="/order"
+                className="sticker-btn px-7 py-4 font-display uppercase text-base"
+                style={{ background: "var(--goat-orange)", color: "var(--goat-white)", borderColor: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-white)" }}
+                data-testid="hero-order-btn"
+              >
+                Order Now
+              </Link>
+              <Link
+                to="/menu"
+                className="sticker-btn px-7 py-4 font-display uppercase text-base"
+                style={{ background: "var(--goat-cream)", color: "var(--goat-green)" }}
+                data-testid="hero-menu-btn"
+              >
+                See The Menu
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Story split — accent panel + photo */}
+      <section className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-0 items-stretch" data-testid="story-section">
+        <div className="p-10 md:p-14 flex flex-col justify-center rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none" style={{ background: "var(--goat-orange)" }}>
+          <h2 className="text-4xl md:text-5xl uppercase" style={{ color: "var(--goat-white)" }} data-testid="story-heading">
+            Sliders, Done Right.
+          </h2>
+          <p className="mt-6 text-lg md:text-xl" style={{ color: "var(--goat-white)" }} data-testid="story-text-1">
+            GOAT Sliders started with one stubborn idea: the humble slider deserves better. A proper slider, built its own way, loaded with fillings that actually taste of something.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              to="/order"
-              className="sticker-btn px-7 py-4 font-display uppercase text-base"
-              style={{ background: "var(--goat-orange)", color: "var(--goat-white)" }}
-              data-testid="hero-order-btn"
-            >
-              Place Your Order
-            </Link>
+          <p className="mt-4 text-lg md:text-xl" style={{ color: "var(--goat-white)" }} data-testid="story-text-2">
+            Everything is made fresh, to order, and out the door quick. We're online-only for now — every order goes straight from our grill to your door.
+          </p>
+        </div>
+        <div className="sticker-card sticker-card-orange overflow-hidden p-0 rounded-b-3xl md:rounded-r-3xl md:rounded-bl-none min-h-72">
+          <img src={IMAGES.chicken} alt="Fresh GOAT slider being made" className="w-full h-full object-cover" data-testid="story-image" />
+        </div>
+      </section>
+
+      {/* Tabbed menu — like Good Flippin' */}
+      <section className="py-16" style={{ background: "var(--goat-green)" }} data-testid="home-menu-section">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-4xl md:text-5xl uppercase" style={{ color: "var(--goat-cream)" }} data-testid="home-menu-heading">
+              Sliders &amp; More
+            </h2>
+          </div>
+          <div className="flex justify-center flex-wrap gap-2 md:gap-3 mb-10" data-testid="menu-tabs">
+            {TABS.map((t) => (
+              <button
+                key={t.key}
+                onClick={() => setTab(t.key)}
+                className="px-5 py-2.5 rounded-full font-semibold uppercase text-sm tracking-wide transition-colors"
+                style={{
+                  background: tab === t.key ? "var(--goat-orange)" : "transparent",
+                  color: tab === t.key ? "var(--goat-white)" : "var(--goat-cream)",
+                  border: "2.5px solid var(--goat-orange)",
+                }}
+                data-testid={`menu-tab-${t.key}`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {active.items.map((item) => (
+              <div key={item.name} className="sticker-card p-6 flex items-baseline justify-between gap-3" data-testid={`home-menu-item-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
+                <span className="text-base md:text-lg font-medium" style={{ color: "var(--goat-green)" }}>{item.name}</span>
+                <span className="font-display text-xl shrink-0" style={{ color: "var(--goat-orange)" }}>₹{item.price}</span>
+              </div>
+            ))}
+          </div>
+          {active.note && (
+            <p className="mt-6 text-center text-base italic" style={{ color: "var(--goat-yellow)" }} data-testid={`menu-note-${tab}`}>
+              {active.note}
+            </p>
+          )}
+          <div className="mt-12 flex justify-center gap-4 flex-wrap">
             <Link
               to="/menu"
               className="sticker-btn px-7 py-4 font-display uppercase text-base"
-              style={{ background: "var(--goat-white)", color: "var(--goat-green)" }}
-              data-testid="hero-menu-btn"
+              style={{ background: "var(--goat-cream)", color: "var(--goat-green)" }}
+              data-testid="home-full-menu-btn"
             >
-              See The Menu
+              Full Menu
             </Link>
-          </div>
-        </div>
-        <div className="relative">
-          <div className="sticker-card overflow-hidden p-0" data-testid="hero-image-card">
-            <img src={IMAGES.hero} alt="GOAT slider" className="w-full h-80 md:h-96 object-cover" data-testid="hero-image" />
-          </div>
-          <span className="badge-sticker absolute -top-4 -right-2 px-4 py-2 font-display uppercase text-sm rotate-6" style={{ background: "var(--goat-orange)", color: "var(--goat-white)" }} data-testid="hero-price-badge">
-            From ₹139
-          </span>
-        </div>
-      </section>
-
-      {/* Menu front and center */}
-      <section className="py-16" style={{ background: "var(--goat-green)" }} data-testid="home-menu-section">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="flex items-end justify-between flex-wrap gap-4 mb-10">
-            <h2 className="text-4xl md:text-5xl uppercase" style={{ color: "var(--goat-cream)" }} data-testid="home-menu-heading">
-              The Menu
-            </h2>
-            <Link to="/menu" className="flex items-center gap-2 font-semibold uppercase text-sm tracking-wide" style={{ color: "var(--goat-yellow)" }} data-testid="home-full-menu-link">
-              Full menu <ArrowRight size={18} />
+            <Link
+              to="/order"
+              className="sticker-btn px-7 py-4 font-display uppercase text-base"
+              style={{ background: "var(--goat-orange)", color: "var(--goat-white)", borderColor: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-white)" }}
+              data-testid="home-menu-order-btn"
+            >
+              Order Online
             </Link>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            <MenuList section={MENU.veg} testid="home-menu-veg" />
-            <MenuList section={MENU.nonVeg} testid="home-menu-nonveg" />
-          </div>
-          <div className="mt-6 grid md:grid-cols-3 gap-6">
-            <MenuList section={MENU.sides} testid="home-menu-sides" />
-            <MenuList section={MENU.dessert} testid="home-menu-dessert" />
-            <MenuList section={MENU.drinks} testid="home-menu-drinks" />
-          </div>
-        </div>
-      </section>
-
-      {/* Our Story */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 py-20" data-testid="story-section">
-        <div className="grid md:grid-cols-2 gap-10 items-center">
-          <div className="sticker-card sticker-card-orange overflow-hidden p-0 order-2 md:order-1">
-            <img src={IMAGES.veg} alt="Fresh GOAT slider being made" className="w-full h-80 object-cover" data-testid="story-image" />
-          </div>
-          <div className="order-1 md:order-2">
-            <span className="badge-sticker inline-block px-5 py-2 text-sm font-semibold uppercase tracking-widest mb-6" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)" }} data-testid="story-badge">
-              Our Story
-            </span>
-            <h2 className="text-4xl md:text-5xl uppercase" style={{ color: "var(--goat-green)" }} data-testid="story-heading">
-              Sliders, Done Right.
-            </h2>
-            <p className="mt-6 text-lg md:text-xl" style={{ color: "var(--goat-green)" }} data-testid="story-text-1">
-              GOAT Sliders started with one stubborn idea: the humble slider deserves better. A proper slider, built its own way, loaded with fillings that actually taste of something.
-            </p>
-            <p className="mt-4 text-lg md:text-xl" style={{ color: "var(--goat-green)" }} data-testid="story-text-2">
-              Everything is made fresh, to order, and out the door quick. We're online-only for now, which means every order goes straight from our grill to your door — no compromises, no heat lamps.
-            </p>
           </div>
         </div>
       </section>
@@ -162,9 +186,9 @@ export default function Home() {
           </div>
           <div className="relative">
             <div className="sticker-card overflow-hidden p-0" style={{ borderColor: "var(--goat-white)", boxShadow: "6px 6px 0px var(--goat-orange)" }}>
-              <img src={IMAGES.chicken} alt="Party crate of GOAT sliders" className="w-full h-80 md:h-96 object-cover" data-testid="party-image" />
+              <img src={IMAGES.chicken} alt="Party crate of GOAT sliders" className="w-full h-80 object-cover" data-testid="party-image" />
             </div>
-            <span className="badge-sticker absolute -bottom-4 -left-2 px-4 py-2 font-display uppercase text-sm -rotate-3" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)" }} data-testid="party-quote-badge">
+            <span className="badge-sticker absolute -bottom-4 left-6 px-4 py-2 font-display uppercase text-sm -rotate-3" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)" }} data-testid="party-quote-badge">
               Custom quotes for 10+ people
             </span>
           </div>
@@ -172,7 +196,7 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 pb-20" data-testid="home-cta-section">
+      <section className="max-w-7xl mx-auto px-4 md:px-8 py-20" data-testid="home-cta-section">
         <div className="sticker-card sticker-card-orange p-10 md:p-14 text-center" style={{ background: "var(--goat-yellow)" }}>
           <h2 className="text-4xl md:text-5xl uppercase" style={{ color: "var(--goat-green)" }} data-testid="home-cta-heading">
             Craving a slider?

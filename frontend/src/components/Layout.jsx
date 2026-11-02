@@ -3,6 +3,31 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu as MenuIcon, X, Phone, MessageCircle } from "lucide-react";
 import { CONTACT } from "@/data/menu";
 
+export const FloatingActions = () => (
+  <div className="fixed left-3 bottom-6 z-50 flex flex-col gap-3" data-testid="floating-actions">
+    <a
+      href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi GOAT Sliders! I'd like to order.")}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="w-12 h-12 rounded-full flex items-center justify-center"
+      style={{ background: "#25D366", border: "2.5px solid var(--goat-green)", boxShadow: "3px 3px 0px var(--goat-green)" }}
+      data-testid="floating-whatsapp-btn"
+      aria-label="Chat on WhatsApp"
+    >
+      <MessageCircle size={22} color="#FFFFFF" />
+    </a>
+    <a
+      href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
+      className="w-12 h-12 rounded-full flex items-center justify-center"
+      style={{ background: "var(--goat-yellow)", border: "2.5px solid var(--goat-green)", boxShadow: "3px 3px 0px var(--goat-green)" }}
+      data-testid="floating-call-btn"
+      aria-label="Call us"
+    >
+      <Phone size={22} color="#024423" />
+    </a>
+  </div>
+);
+
 const NAV = [
   { to: "/", label: "Our Story", end: true },
   { to: "/menu", label: "Menu" },
@@ -21,7 +46,7 @@ export const Layout = ({ children }) => {
             <img src="/assets/logo.png" alt="GOAT Sliders" className="h-12 md:h-14 w-auto" style={{ mixBlendMode: "multiply" }} data-testid="header-logo" />
           </Link>
           <nav className="hidden md:flex items-center gap-2" data-testid="header-nav">
-            {NAV.map((n) => (
+            {NAV.filter((n) => n.to !== "/order").map((n) => (
               <NavLink
                 key={n.to}
                 to={n.to}
@@ -43,6 +68,18 @@ export const Layout = ({ children }) => {
                 {n.label}
               </NavLink>
             ))}
+            <NavLink
+              to="/order"
+              data-testid="nav-order-now"
+              className="sticker-btn px-5 py-2 font-display uppercase text-sm"
+              style={({ isActive }) => ({
+                background: "var(--goat-orange)",
+                color: "var(--goat-white)",
+                boxShadow: isActive ? "2px 2px 0px var(--goat-green)" : "4px 4px 0px var(--goat-green)",
+              })}
+            >
+              Order Now
+            </NavLink>
           </nav>
           <button
             className="md:hidden p-2"
@@ -77,6 +114,7 @@ export const Layout = ({ children }) => {
       </header>
 
       <main>{children}</main>
+      <FloatingActions />
 
       <footer className="mt-20" style={{ background: "var(--goat-green)" }} data-testid="site-footer">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">

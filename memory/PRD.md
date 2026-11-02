@@ -30,6 +30,8 @@ Food brand website for "GOAT Sliders" (goatsliders.com). Brand palette: Forest G
 ## Implemented (cont.)
 - 2026-11-02: Wired real contact numbers (WhatsApp +91 98186 96211, phone +91 99585 74744) across header/footer/contact/order flows. Added Party Crates section (home + contact) for office/event orders with WhatsApp "Plan My Crate" CTA. Cleaned logo file (removed grey background, now on warm cream) for proper display.
 
+- 2026-11-02: Redesigned pages referencing goodflippin.com structure (adapted to GOAT palette, not their dark theme): full-width photo hero with dark-green gradient overlay, tabbed menu navigation (Veg/Non-Veg/Sides/Dessert/Drinks) on Home + Menu pages, split story panel (orange panel + photo), floating WhatsApp/call buttons bottom-left, prominent orange "Order Now" button in nav. Swapped hero/veg/chicken images for owner's real food photos (Italian Cheese Melt, Chicken Cheese Melt). Menu item names no longer repeat "Sliders"; "Italian Pizza" renamed "Italian Cheese Melt".
+
 ## Pending / Placeholders
 - goatsliders.com custom domain not yet connected
 - SEO meta tags not yet added
