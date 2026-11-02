@@ -3,6 +3,12 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu as MenuIcon, X, Phone, MessageCircle } from "lucide-react";
 import { CONTACT } from "@/data/menu";
 
+const navLinkStyle = (isActive) => ({
+  background: isActive ? "var(--goat-orange)" : "transparent",
+  color: isActive ? "var(--goat-white)" : "var(--goat-green)",
+  border: "2.5px solid var(--goat-green)",
+});
+
 export const FloatingActions = () => (
   <div className="fixed left-3 bottom-6 z-50 flex flex-col gap-3" data-testid="floating-actions">
     <a
@@ -28,34 +34,11 @@ export const FloatingActions = () => (
   </div>
 );
 
-import { useLocation } from "react-router-dom";
-
 const NAV = [
-  { to: "/#story", label: "Our Story", end: false },
-  { to: "/#menu", label: "Menu", end: false },
-  { to: "/#contact", label: "Contact Us", end: false },
+  { to: "/story", label: "Our Story" },
+  { to: "/menu", label: "Menu" },
+  { to: "/contact", label: "Contact Us" },
 ];
-
-const navLinkStyle = (isActive) => ({
-  background: isActive ? "var(--goat-orange)" : "transparent",
-  color: isActive ? "var(--goat-white)" : "var(--goat-green)",
-  border: "2.5px solid var(--goat-green)",
-});
-
-export const HashLink = ({ to, className, style, children, ...rest }) => {
-  const { pathname, hash } = useLocation();
-  const isActive = to === "/" ? pathname === "/" && !hash : pathname === "/" && hash === to.slice(to.indexOf("#"));
-  return (
-    <Link
-      to={to}
-      className={typeof className === "function" ? className({ isActive }) : className}
-      style={typeof style === "function" ? style({ isActive }) : style}
-      {...rest}
-    >
-      {children}
-    </Link>
-  );
-};
 
 export const Layout = ({ children }) => {
   const [open, setOpen] = useState(false);
@@ -70,7 +53,7 @@ export const Layout = ({ children }) => {
             </Link>
             <nav className="hidden lg:flex items-center gap-2" data-testid="header-nav-left">
               {NAV.map((n) => (
-                <HashLink
+                <NavLink
                   key={n.to}
                   to={n.to}
                   data-testid={`nav-left-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
@@ -82,19 +65,19 @@ export const Layout = ({ children }) => {
                   style={({ isActive }) => navLinkStyle(isActive)}
                 >
                   {n.label}
-                </HashLink>
+                </NavLink>
               ))}
             </nav>
           </div>
           <nav className="hidden md:flex items-center gap-2" data-testid="header-nav">
-            <HashLink
+            <Link
               to="/order"
               data-testid="nav-order-now"
               className="sticker-btn px-5 py-2 font-display uppercase text-sm"
               style={{ background: "var(--goat-orange)", color: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-green)" }}
             >
               Order Now
-            </HashLink>
+            </Link>
           </nav>
           <button
             className="md:hidden p-2"
@@ -108,7 +91,7 @@ export const Layout = ({ children }) => {
         {open && (
           <nav className="md:hidden px-4 pb-4 flex flex-col gap-2" data-testid="mobile-nav" style={{ background: "var(--goat-cream)" }}>
             {NAV.map((n) => (
-              <HashLink
+              <NavLink
                 key={n.to}
                 to={n.to}
                 onClick={() => setOpen(false)}
@@ -121,8 +104,17 @@ export const Layout = ({ children }) => {
                 })}
               >
                 {n.label}
-              </HashLink>
+              </NavLink>
             ))}
+            <Link
+              to="/order"
+              onClick={() => setOpen(false)}
+              data-testid="mobile-nav-order-now"
+              className="sticker-btn px-4 py-3 font-display uppercase text-sm text-center"
+              style={{ background: "var(--goat-orange)", color: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-green)" }}
+            >
+              Order Now
+            </Link>
           </nav>
         )}
       </header>
