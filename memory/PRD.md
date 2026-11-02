@@ -27,14 +27,14 @@ Food brand website for "GOAT Sliders" (goatsliders.com). Brand palette: Forest G
 ## Implemented
 - 2026-11-02: Full 4-page site with sticker-fast-food design (thick outlines, offset shadows), brand palette + fonts, full menu data, home page with menu above fold, menu page with all sections, contact page (form → /api/enquiries + WhatsApp + call buttons), order page (cart + form → /api/orders + WhatsApp handoff). Backend order/enquiry endpoints verified via curl. E2E order flow and contact form verified via screenshots (desktop + mobile).
 
+## Implemented (cont.)
+- 2026-11-02: Wired real contact numbers (WhatsApp +91 98186 96211, phone +91 99585 74744) across header/footer/contact/order flows. Added Party Crates section (home + contact) for office/event orders with WhatsApp "Plan My Crate" CTA. Cleaned logo file (removed grey background, now on warm cream) for proper display.
+
 ## Pending / Placeholders
-- Real WhatsApp number and phone number (currently placeholder +91 99999 99999 in /app/frontend/src/data/menu.js CONTACT)
 - goatsliders.com custom domain not yet connected
 - SEO meta tags not yet added
 
 ## Backlog
-- P0: Replace placeholder phone/WhatsApp with real numbers
 - P1: SEO setup (meta, OG tags, sitemap) for goatsliders.com
 - P1: Custom domain connection
-- P2: Party/bulk order section
 - P2: Delivery app links (Swiggy/Zomato) when live

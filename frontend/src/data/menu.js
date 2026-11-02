@@ -68,8 +68,8 @@ export const IMAGES = {
   drinks: "https://images.unsplash.com/photo-1562447457-579fc34967fb?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
 };
 
-// Placeholder contact details — owner to supply real ones
 export const CONTACT = {
-  whatsapp: "919999999999",
-  phone: "+91 99999 99999",
+  whatsapp: "919818696211",
+  whatsappDisplay: "+91 98186 96211",
+  phone: "+91 99585 74744",
 };

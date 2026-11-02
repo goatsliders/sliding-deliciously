@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Flame, Clock, BadgeIndianRupee, ArrowRight } from "lucide-react";
-import { MENU, IMAGES } from "@/data/menu";
+import { MENU, IMAGES, CONTACT } from "@/data/menu";
 
 const WHY = [
   { icon: Flame, title: "Big Flavour", text: "Sauces and fillings loaded to the brim — every slider hits hard." },
@@ -129,6 +129,45 @@ export default function Home() {
               <p className="text-base md:text-lg" style={{ color: "var(--goat-green)" }}>{w.text}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Party Crates */}
+      <section className="py-16" style={{ background: "var(--goat-green)" }} data-testid="party-section">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <span className="badge-sticker inline-block px-5 py-2 text-sm font-semibold uppercase tracking-widest mb-6" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)", borderColor: "var(--goat-cream)", boxShadow: "3px 3px 0px var(--goat-cream)" }} data-testid="party-badge">
+              Offices • Parties • Events
+            </span>
+            <h2 className="text-4xl md:text-5xl uppercase" style={{ color: "var(--goat-cream)" }} data-testid="party-heading">
+              Party Crates
+            </h2>
+            <p className="mt-6 text-lg md:text-xl" style={{ color: "var(--goat-cream)" }} data-testid="party-text">
+              Feeding a whole office or a full house party? Our slider crates are built for crowds — mix and match veg and non-veg sliders, add fries, nachos and cold brews, and we'll have it all made fresh and delivered quick.
+            </p>
+            <p className="mt-4 text-lg md:text-xl" style={{ color: "var(--goat-cream)" }} data-testid="party-text-2">
+              Tell us your headcount and budget on WhatsApp, and we'll put together a crate that works.
+            </p>
+            <a
+              href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi GOAT Sliders! I'd like to plan a Party Crate. Headcount: ")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sticker-btn inline-flex items-center gap-2 mt-8 px-7 py-4 font-display uppercase text-base"
+              style={{ background: "var(--goat-orange)", color: "var(--goat-white)", borderColor: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-white)" }}
+              data-testid="party-whatsapp-btn"
+              aria-label="Plan a party crate on WhatsApp"
+            >
+              Plan My Crate <ArrowRight size={18} />
+            </a>
+          </div>
+          <div className="relative">
+            <div className="sticker-card overflow-hidden p-0" style={{ borderColor: "var(--goat-white)", boxShadow: "6px 6px 0px var(--goat-orange)" }}>
+              <img src={IMAGES.chicken} alt="Party crate of GOAT sliders" className="w-full h-80 md:h-96 object-cover" data-testid="party-image" />
+            </div>
+            <span className="badge-sticker absolute -bottom-4 -left-2 px-4 py-2 font-display uppercase text-sm -rotate-3" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)" }} data-testid="party-quote-badge">
+              Custom quotes for 10+ people
+            </span>
+          </div>
         </div>
       </section>
 

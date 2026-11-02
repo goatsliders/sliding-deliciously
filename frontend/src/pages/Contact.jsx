@@ -41,6 +41,28 @@ export default function Contact() {
         Questions, bulk orders, party crates — reach out and we'll sort you out.
       </p>
 
+      <div className="mt-10 sticker-card p-8" style={{ background: "var(--goat-yellow)" }} data-testid="contact-party-card">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <h2 className="text-3xl uppercase" style={{ color: "var(--goat-green)" }}>Party Crates</h2>
+            <p className="mt-2 text-lg max-w-xl" style={{ color: "var(--goat-green)" }}>
+              Office lunches, birthdays, events — slider crates built for your crowd. Tell us your headcount and budget, we'll do the rest.
+            </p>
+          </div>
+          <a
+            href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi GOAT Sliders! I'd like to plan a Party Crate. Headcount: ")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sticker-btn shrink-0 px-7 py-4 font-display uppercase text-base"
+            style={{ background: "var(--goat-orange)", color: "var(--goat-white)" }}
+            data-testid="contact-party-btn"
+            aria-label="Plan a party crate on WhatsApp"
+          >
+            Plan My Crate
+          </a>
+        </div>
+      </div>
+
       <div className="mt-12 grid md:grid-cols-5 gap-8">
         <div className="md:col-span-3 sticker-card p-8" data-testid="contact-form-card">
           <h2 className="text-3xl uppercase mb-6" style={{ color: "var(--goat-green)" }}>Send a message</h2>
@@ -89,7 +111,7 @@ export default function Contact() {
                 data-testid="contact-whatsapp-btn"
                 aria-label="Chat on WhatsApp"
               >
-                <MessageCircle size={20} /> WhatsApp Us
+                <MessageCircle size={20} /> {CONTACT.whatsappDisplay}
               </a>
               <a
                 href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
