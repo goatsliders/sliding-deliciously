@@ -25,7 +25,7 @@ export const FloatingActions = () => (
     <a
       href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
       className="w-12 h-12 rounded-full flex items-center justify-center"
-      style={{ background: "var(--goat-yellow)", border: "2.5px solid var(--goat-green)", boxShadow: "3px 3px 0px var(--goat-green)" }}
+      style={{ background: "var(--goat-white)", border: "2.5px solid var(--goat-green)", boxShadow: "3px 3px 0px var(--goat-green)" }}
       data-testid="floating-call-btn"
       aria-label="Call us"
     >
@@ -129,7 +129,7 @@ export const Layout = ({ children }) => {
             <p className="text-lg" style={{ color: "var(--goat-cream)" }}>
               Slidin' Deliciously — fresh, made-to-order sliders.
             </p>
-            <p className="mt-2 text-sm" style={{ color: "var(--goat-yellow)" }}>
+            <p className="mt-2 text-sm" style={{ color: "var(--goat-orange)" }}>
               goatsliders.com
             </p>
             <p className="mt-1 text-sm" style={{ color: "var(--goat-cream)" }} data-testid="footer-fssai">
@@ -151,7 +151,7 @@ export const Layout = ({ children }) => {
             <a
               href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
               className="sticker-btn px-5 py-3 flex items-center gap-2 font-semibold uppercase text-sm"
-              style={{ background: "var(--goat-yellow)", color: "var(--goat-green)", borderColor: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-white)" }}
+              style={{ background: "var(--goat-white)", color: "var(--goat-green)", borderColor: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-white)" }}
               data-testid="footer-call-btn"
               aria-label="Call us"
             >

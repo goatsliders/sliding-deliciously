@@ -7,7 +7,7 @@ export default function Story() {
       {/* Page hero band */}
       <section className="py-14 md:py-20" style={{ background: "var(--goat-green)" }}>
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <span className="badge-sticker inline-block px-5 py-2 text-sm font-semibold uppercase tracking-widest mb-5" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)", borderColor: "var(--goat-cream)", boxShadow: "3px 3px 0px var(--goat-cream)" }} data-testid="story-badge">
+          <span className="badge-sticker inline-block px-5 py-2 text-sm font-semibold uppercase tracking-widest mb-5" style={{ background: "var(--goat-orange)", color: "var(--goat-white)", borderColor: "var(--goat-cream)", boxShadow: "3px 3px 0px var(--goat-cream)" }} data-testid="story-badge">
             Our Story
           </span>
           <h1 className="text-5xl md:text-6xl uppercase tracking-tighter" style={{ color: "var(--goat-cream)" }} data-testid="story-heading">
@@ -47,7 +47,7 @@ export default function Story() {
           </p>
         </div>
 
-        <div className="mt-10 sticker-card p-8 md:p-10" style={{ background: "var(--goat-yellow)" }} data-testid="story-goat-card">
+        <div className="mt-10 sticker-card sticker-card-orange p-8 md:p-10" data-testid="story-goat-card">
           <p className="text-lg md:text-xl" style={{ color: "var(--goat-green)" }} data-testid="story-text-7">
             The name G.O.A.T stands for <span className="font-display">Greatest of All Times</span>. It's a playful expression of the ambition behind the brand: to create food that people remember, recommend and crave again.
           </p>

@@ -41,7 +41,7 @@ export default function Contact() {
         Questions, bulk orders, party crates — reach out and we'll sort you out.
       </p>
 
-      <div className="mt-10 sticker-card p-8" style={{ background: "var(--goat-yellow)" }} data-testid="contact-party-card">
+      <div className="mt-10 sticker-card sticker-card-orange p-8" data-testid="contact-party-card">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <h2 className="text-3xl uppercase" style={{ color: "var(--goat-green)" }}>Party Crates</h2>
@@ -116,7 +116,7 @@ export default function Contact() {
               <a
                 href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
                 className="sticker-btn px-6 py-4 flex items-center gap-3 font-semibold uppercase text-sm"
-                style={{ background: "var(--goat-yellow)", color: "var(--goat-green)", borderColor: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-white)" }}
+                style={{ background: "var(--goat-white)", color: "var(--goat-green)", borderColor: "var(--goat-white)", boxShadow: "4px 4px 0px var(--goat-white)" }}
                 data-testid="contact-call-btn"
                 aria-label="Call us"
               >

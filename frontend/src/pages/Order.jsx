@@ -108,7 +108,7 @@ export default function Order() {
                         <button
                           onClick={() => add(item.name, item.price)}
                           className="sticker-btn px-4 py-2 font-display uppercase text-sm"
-                          style={{ background: "var(--goat-yellow)", color: "var(--goat-green)" }}
+                          style={{ background: "var(--goat-orange)", color: "var(--goat-white)" }}
                           data-testid={`order-add-${tid}`}
                           aria-label={`Add ${item.name}`}
                         >
@@ -120,7 +120,7 @@ export default function Order() {
                             <Minus size={16} color="#024423" />
                           </button>
                           <span className="font-display text-lg w-6 text-center" style={{ color: "var(--goat-green)" }} data-testid={`order-qty-${tid}`}>{qty}</span>
-                          <button onClick={() => add(item.name, item.price)} className="badge-sticker p-2" style={{ background: "var(--goat-yellow)" }} data-testid={`order-plus-${tid}`} aria-label={`Add one more ${item.name}`}>
+                          <button onClick={() => add(item.name, item.price)} className="badge-sticker p-2" style={{ background: "var(--goat-orange)" }} data-testid={`order-plus-${tid}`} aria-label={`Add one more ${item.name}`}>
                             <Plus size={16} color="#024423" />
                           </button>
                         </div>
@@ -151,13 +151,13 @@ export default function Order() {
                         <span className="flex items-center gap-2">
                           <span>₹{i.price * i.qty}</span>
                           <button onClick={() => setCart((c) => { const n = { ...c }; delete n[i.name]; return n; })} aria-label={`Remove ${i.name}`} data-testid={`cart-remove-${i.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
-                            <Trash2 size={15} color="#FECC06" />
+                            <Trash2 size={15} color="#FE5E09" />
                           </button>
                         </span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-4 pt-4 flex justify-between font-display text-xl" style={{ borderTop: "2px dashed var(--goat-yellow)", color: "var(--goat-yellow)" }} data-testid="order-total">
+                  <div className="mt-4 pt-4 flex justify-between font-display text-xl" style={{ borderTop: "2px dashed var(--goat-orange)", color: "var(--goat-cream)" }} data-testid="order-total">
                     <span>Total</span>
                     <span>₹{total}</span>
                   </div>

@@ -20,7 +20,7 @@ export default function Menu() {
       {/* Page hero band */}
       <section className="py-14 md:py-20" style={{ background: "var(--goat-green)" }}>
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <span className="badge-sticker inline-block px-5 py-2 text-sm font-semibold uppercase tracking-widest mb-5" style={{ background: "var(--goat-yellow)", color: "var(--goat-green)", borderColor: "var(--goat-cream)", boxShadow: "3px 3px 0px var(--goat-cream)" }} data-testid="menu-badge">
+          <span className="badge-sticker inline-block px-5 py-2 text-sm font-semibold uppercase tracking-widest mb-5" style={{ background: "var(--goat-orange)", color: "var(--goat-white)", borderColor: "var(--goat-cream)", boxShadow: "3px 3px 0px var(--goat-cream)" }} data-testid="menu-badge">
             Fresh • Made-to-order • Quick
           </span>
           <h1 className="text-5xl md:text-6xl uppercase tracking-tighter" style={{ color: "var(--goat-cream)" }} data-testid="menu-heading">
