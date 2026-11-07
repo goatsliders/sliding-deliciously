@@ -3,15 +3,26 @@ import axios from "axios";
 import { Minus, Plus, Trash2, MessageCircle, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { MENU, waOrderLink } from "@/data/menu";
+import { playPop, playDing } from "@/utils/sound";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+// Upsell pool — quick add-ons customers often forget
+const SUGGEST_POOL = [
+  ...MENU.sides.items,
+  ...MENU.dessert.items,
+  ...MENU.drinks.items,
+];
 
 export default function Order() {
   const [cart, setCart] = useState({});
   const [details, setDetails] = useState({ name: "", phone: "", address: "", note: "" });
   const [placing, setPlacing] = useState(false);
 
-  const add = (name, price) => setCart((c) => ({ ...c, [name]: { name, price, qty: (c[name]?.qty || 0) + 1 } }));
+  const add = (name, price) => {
+    playPop();
+    setCart((c) => ({ ...c, [name]: { name, price, qty: (c[name]?.qty || 0) + 1 } }));
+  };
   const remove = (name) =>
     setCart((c) => {
       const qty = (c[name]?.qty || 0) - 1;
@@ -23,6 +34,10 @@ export default function Order() {
 
   const items = useMemo(() => Object.values(cart), [cart]);
   const total = useMemo(() => items.reduce((s, i) => s + i.price * i.qty, 0), [items]);
+  const suggestions = useMemo(
+    () => SUGGEST_POOL.filter((i) => !cart[i.name]).slice(0, 4),
+    [cart]
+  );
 
   const update = (k) => (e) => setDetails({ ...details, [k]: e.target.value });
 
@@ -46,6 +61,7 @@ export default function Order() {
       // Order still goes through on WhatsApp even if saving fails
     }
     window.open(waOrderLink(items, details), "_blank");
+    playDing();
     toast.success("Opening WhatsApp — just hit send to confirm your order!");
     setCart({});
     setDetails({ name: "", phone: "", address: "", note: "" });
@@ -177,6 +193,40 @@ export default function Order() {
           </div>
         </div>
       </div>
+
+      {/* You can also add — upsell */}
+      {items.length > 0 && suggestions.length > 0 && (
+        <div className="mt-12 sticker-card p-6 md:p-8" style={{ background: "var(--goat-cream)" }} data-testid="upsell-section">
+          <h2 className="text-2xl md:text-3xl uppercase mb-2" style={{ color: "var(--goat-green)" }} data-testid="upsell-heading">
+            You Can Also Add
+          </h2>
+          <p className="text-base mb-6" style={{ color: "var(--goat-green)" }}>
+            Pairs perfectly with your sliders — one tap to add.
+          </p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {suggestions.map((item) => {
+              const tid = item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+              return (
+                <button
+                  key={item.name}
+                  onClick={() => add(item.name, item.price)}
+                  className="sticker-card p-4 text-left"
+                  data-testid={`upsell-add-${tid}`}
+                  aria-label={`Add ${item.name} to order`}
+                >
+                  <p className="text-base font-medium" style={{ color: "var(--goat-green)" }}>{item.name}</p>
+                  <p className="flex items-center justify-between mt-2">
+                    <span className="font-display text-lg" style={{ color: "var(--goat-orange)" }}>₹{item.price}</span>
+                    <span className="badge-sticker px-3 py-1 font-display uppercase text-xs" style={{ background: "var(--goat-orange)", color: "var(--goat-white)" }}>
+                      + Add
+                    </span>
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* One-click order bar */}
       {items.length > 0 && (
