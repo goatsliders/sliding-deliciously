@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { MENU, IMAGES } from "@/data/menu";
+import { MENU, IMAGES, waOrderLink } from "@/data/menu";
 
 const TABS = [
   { key: "veg", label: "Veg Sliders", image: IMAGES.veg },
@@ -63,9 +63,22 @@ export default function Menu() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {section.items.map((item) => (
-            <div key={item.name} className="sticker-card p-6 flex items-baseline justify-between gap-3" data-testid={`menu-item-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
-              <span className="text-base md:text-lg font-medium" style={{ color: "var(--goat-green)" }}>{item.name}</span>
-              <span className="font-display text-xl shrink-0" style={{ color: "var(--goat-orange)" }}>₹{item.price}</span>
+            <div key={item.name} className="sticker-card p-6 flex items-center justify-between gap-3" data-testid={`menu-item-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
+              <div>
+                <p className="text-base md:text-lg font-medium" style={{ color: "var(--goat-green)" }}>{item.name}</p>
+                <p className="font-display text-xl" style={{ color: "var(--goat-orange)" }}>₹{item.price}</p>
+              </div>
+              <a
+                href={waOrderLink([{ name: item.name, price: item.price, qty: 1 }])}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sticker-btn shrink-0 px-4 py-2 font-display uppercase text-sm"
+                style={{ background: "var(--goat-orange)", color: "var(--goat-white)" }}
+                data-testid={`menu-order-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                aria-label={`Order ${item.name} in one click`}
+              >
+                Order
+              </a>
             </div>
           ))}
         </div>

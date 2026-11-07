@@ -33,6 +33,7 @@ Food brand website for "GOAT Sliders" (goatsliders.com). Brand palette: Forest G
 - 2026-11-02: Redesigned pages referencing goodflippin.com structure (adapted to GOAT palette, not their dark theme): full-width photo hero with dark-green gradient overlay, tabbed menu navigation (Veg/Non-Veg/Sides/Dessert/Drinks) on Home + Menu pages, split story panel (orange panel + photo), floating WhatsApp/call buttons bottom-left, prominent orange "Order Now" button in nav. Swapped hero/veg/chicken images for owner's real food photos (Italian Cheese Melt, Chicken Cheese Melt). Menu item names no longer repeat "Sliders"; "Italian Pizza" renamed "Italian Cheese Melt".
 
 - 2026-11-02: Removed Golden Yellow from the entire site (owner request) — accents now Forest Green/Vibrant Orange/Cream/White only. Revamped home page into a proper multi-page structure: hero, ticker, Our Story teaser (read more → /story), video feature on green band, "What's Cooking" category cards linking to /menu, Why GOAT, Party Crates, contact teaser strip. Full menu, story, contact form and ordering live on their own pages.
+- 2026-11-07: One-click ordering — sticky "Order in 1 Click" bar on the order page (no form required; details form now optional), per-item "Order" buttons on the menu page that open WhatsApp with that item prefilled, backend order fields made optional so orders save even without customer details.
 
 ## Pending / Placeholders
 - goatsliders.com custom domain not yet connected

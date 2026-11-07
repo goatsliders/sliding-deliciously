@@ -47,18 +47,18 @@ class Order(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    customer_name: str
-    phone: str
-    address: str
+    customer_name: str = ""
+    phone: str = ""
+    address: str = ""
     items: List[OrderItem]
     total: int
     note: Optional[str] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class OrderCreate(BaseModel):
-    customer_name: str
-    phone: str
-    address: str
+    customer_name: str = ""
+    phone: str = ""
+    address: str = ""
     items: List[OrderItem]
     total: int
     note: Optional[str] = None

@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import axios from "axios";
-import { Minus, Plus, Trash2, MessageCircle } from "lucide-react";
+import { Minus, Plus, Trash2, MessageCircle, Zap } from "lucide-react";
 import { toast } from "sonner";
-import { MENU, CONTACT } from "@/data/menu";
+import { MENU, waOrderLink } from "@/data/menu";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -26,26 +26,8 @@ export default function Order() {
 
   const update = (k) => (e) => setDetails({ ...details, [k]: e.target.value });
 
-  const buildMessage = () => {
-    const lines = items.map((i) => `• ${i.name} x${i.qty} — ₹${i.price * i.qty}`);
-    return [
-      "New Order — GOAT Sliders",
-      "",
-      ...lines,
-      "",
-      `Total: ₹${total}`,
-      "",
-      `Name: ${details.name}`,
-      `Phone: ${details.phone}`,
-      `Address: ${details.address}`,
-      details.note ? `Note: ${details.note}` : null,
-    ]
-      .filter(Boolean)
-      .join("\n");
-  };
-
   const placeOrder = async (e) => {
-    e.preventDefault();
+    if (e) e.preventDefault();
     if (items.length === 0) {
       toast.error("Add at least one item to your order.");
       return;
@@ -60,15 +42,14 @@ export default function Order() {
         total,
         note: details.note || null,
       });
-      window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(buildMessage())}`, "_blank");
-      toast.success("Order placed! Confirming on WhatsApp.");
-      setCart({});
-      setDetails({ name: "", phone: "", address: "", note: "" });
     } catch {
-      toast.error("Could not save your order. Please try again.");
-    } finally {
-      setPlacing(false);
+      // Order still goes through on WhatsApp even if saving fails
     }
+    window.open(waOrderLink(items, details), "_blank");
+    toast.success("Opening WhatsApp — just hit send to confirm your order!");
+    setCart({});
+    setDetails({ name: "", phone: "", address: "", note: "" });
+    setPlacing(false);
   };
 
   const inputStyle = {
@@ -166,18 +147,18 @@ export default function Order() {
             </div>
 
             <form onSubmit={placeOrder} className="sticker-card p-6 space-y-4" data-testid="order-form">
-              <h2 className="text-2xl uppercase" style={{ color: "var(--goat-green)" }}>Your details</h2>
+              <h2 className="text-2xl uppercase" style={{ color: "var(--goat-green)" }}>Your details <span className="text-sm normal-case font-sans font-medium">(optional — or share on WhatsApp)</span></h2>
               <div>
                 <label className="block text-sm uppercase tracking-widest font-semibold mb-1" style={{ color: "var(--goat-green)" }} htmlFor="order-name">Name</label>
-                <input id="order-name" required value={details.name} onChange={update("name")} className="w-full px-4 py-3 rounded-xl text-base outline-none" style={inputStyle} data-testid="order-name-input" />
+                <input id="order-name" value={details.name} onChange={update("name")} className="w-full px-4 py-3 rounded-xl text-base outline-none" style={inputStyle} data-testid="order-name-input" />
               </div>
               <div>
                 <label className="block text-sm uppercase tracking-widest font-semibold mb-1" style={{ color: "var(--goat-green)" }} htmlFor="order-phone">Phone</label>
-                <input id="order-phone" required type="tel" value={details.phone} onChange={update("phone")} className="w-full px-4 py-3 rounded-xl text-base outline-none" style={inputStyle} data-testid="order-phone-input" />
+                <input id="order-phone" type="tel" value={details.phone} onChange={update("phone")} className="w-full px-4 py-3 rounded-xl text-base outline-none" style={inputStyle} data-testid="order-phone-input" />
               </div>
               <div>
                 <label className="block text-sm uppercase tracking-widest font-semibold mb-1" style={{ color: "var(--goat-green)" }} htmlFor="order-address">Delivery Address</label>
-                <textarea id="order-address" required rows={3} value={details.address} onChange={update("address")} className="w-full px-4 py-3 rounded-xl text-base outline-none resize-none" style={inputStyle} data-testid="order-address-input" />
+                <textarea id="order-address" rows={3} value={details.address} onChange={update("address")} className="w-full px-4 py-3 rounded-xl text-base outline-none resize-none" style={inputStyle} data-testid="order-address-input" />
               </div>
               <div>
                 <label className="block text-sm uppercase tracking-widest font-semibold mb-1" style={{ color: "var(--goat-green)" }} htmlFor="order-note">Note (optional)</label>
@@ -196,6 +177,31 @@ export default function Order() {
           </div>
         </div>
       </div>
+
+      {/* One-click order bar */}
+      {items.length > 0 && (
+        <div className="fixed bottom-0 inset-x-0 z-40 px-4 pb-4" data-testid="quick-order-bar">
+          <div className="max-w-3xl mx-auto flex items-center justify-between gap-4 px-5 py-4 rounded-2xl" style={{ background: "var(--goat-green)", border: "3px solid var(--goat-white)", boxShadow: "5px 5px 0px var(--goat-orange)" }}>
+            <div className="min-w-0">
+              <p className="font-display uppercase text-base truncate" style={{ color: "var(--goat-cream)" }} data-testid="quick-order-count">
+                {items.reduce((s, i) => s + i.qty, 0)} item{items.reduce((s, i) => s + i.qty, 0) > 1 ? "s" : ""} • ₹{total}
+              </p>
+              <p className="text-sm hidden sm:block" style={{ color: "var(--goat-cream)" }}>
+                No form needed — one tap, confirm on WhatsApp.
+              </p>
+            </div>
+            <button
+              onClick={() => placeOrder()}
+              disabled={placing}
+              className="sticker-btn shrink-0 px-6 py-3 font-display uppercase text-sm flex items-center gap-2 disabled:opacity-60"
+              style={{ background: "var(--goat-orange)", color: "var(--goat-white)", borderColor: "var(--goat-white)", boxShadow: "3px 3px 0px var(--goat-white)" }}
+              data-testid="quick-order-btn"
+            >
+              <Zap size={18} /> {placing ? "Placing..." : "Order in 1 Click"}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

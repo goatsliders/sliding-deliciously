@@ -74,3 +74,15 @@ export const CONTACT = {
   whatsappDisplay: "+91 98186 96211",
   phone: "+91 99585 74744",
 };
+
+// One-click WhatsApp order link — items only, customer details optional
+export const waOrderLink = (items, details = {}) => {
+  const lines = items.map((i) => `• ${i.name} x${i.qty} — ₹${i.price * i.qty}`);
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const parts = ["New Order — GOAT Sliders", "", ...lines, "", `Total: ₹${total}`];
+  if (details.name) parts.push("", `Name: ${details.name}`);
+  if (details.phone) parts.push(`Phone: ${details.phone}`);
+  if (details.address) parts.push(`Address: ${details.address}`);
+  if (details.note) parts.push(`Note: ${details.note}`);
+  return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(parts.join("\n"))}`;
+};
