@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@300;500&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #888; font-family: 'Oswald', sans-serif; }
+  .archivo { font-family: 'Archivo Black', sans-serif; }
+
+  /* ---------- WRAPPING PAPER TILE (seamless 1024x1024) ---------- */
+  #wrap {
+    width: 1024px; height: 1024px; position: relative; overflow: hidden;
+    background: #FFF7E8;
+  }
+  #wrap .logo {
+    position: absolute; width: 190px;
+    filter: drop-shadow(0 0 0 #fff);
+  }
+  #wrap .star { position: absolute; color: #FE5E09; font-family: 'Archivo Black'; }
+  #wrap .dot { position: absolute; border-radius: 50%; }
+
+  /* ---------- STICKER SHEET ---------- */
+  #sheet { width: 1600px; height: 1200px; background: #FFF7E8; position: relative; overflow: hidden; }
+
+  .sticker {
+    position: absolute; background: #FFFFFF;
+    border: 10px solid #FFFFFF; box-shadow: 0 6px 0 rgba(2,68,35,0.18);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+
+  /* Round logo sticker */
+  #s1 { left: 90px; top: 90px; width: 430px; height: 430px; border-radius: 50%; border-color: #024423; background: #FFF7E8; }
+  #s1 img { width: 320px; }
+
+  /* Oval "Slidin' Deliciously" */
+  #s2 { left: 600px; top: 110px; width: 560px; height: 300px; border-radius: 160px; background: #FE5E09; border-color: #fff; outline: 6px solid #024423; }
+  #s2 .t { font-family: 'Archivo Black'; color: #fff; font-size: 58px; line-height: 1.05; text-align: center; text-transform: uppercase; }
+  #s2 .s { color: #024423; font-size: 26px; letter-spacing: 3px; text-transform: uppercase; margin-top: 10px; font-weight: 500; }
+
+  /* Rect "Fresh • Made-To-Order" */
+  #s3 { left: 1230px; top: 130px; width: 300px; height: 300px; border-radius: 40px; background: #024423; outline: 6px solid #024423; border-color: #fff; }
+  #s3 .t { font-family: 'Archivo Black'; color: #FFF7E8; font-size: 40px; line-height: 1.15; text-align: center; text-transform: uppercase; }
+  #s3 .accent { color: #FE5E09; }
+
+  /* Long banner "The G.O.A.T of Sliders" */
+  #s4 { left: 90px; top: 620px; width: 660px; height: 240px; border-radius: 40px; background: #fff; outline: 6px solid #024423; }
+  #s4 .t { font-family: 'Archivo Black'; color: #024423; font-size: 54px; text-transform: uppercase; line-height: 1.05; text-align: center; }
+  #s4 .accent { color: #FE5E09; }
+
+  /* Small round "Hot & Fresh" */
+  #s5 { left: 850px; top: 600px; width: 280px; height: 280px; border-radius: 50%; background: #FE5E09; outline: 6px solid #024423; border-color: #fff; }
+  #s5 .t { font-family: 'Archivo Black'; color: #fff; font-size: 44px; text-transform: uppercase; text-align: center; line-height: 1.1; }
+
+  /* Circle "100% Made Fresh" */
+  #s6 { left: 1230px; top: 600px; width: 300px; height: 300px; border-radius: 50%; background: #fff; outline: 6px solid #024423; }
+  #s6 .t { font-family: 'Archivo Black'; color: #024423; font-size: 34px; text-transform: uppercase; text-align: center; line-height: 1.15; }
+  #s6 .accent { color: #FE5E09; }
+
+  #sheet .url { position: absolute; bottom: 60px; width: 100%; text-align: center; font-family: 'Archivo Black'; color: #024423; font-size: 34px; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<div id="wrap"></div>
+<div id="sheet">
+  <div class="sticker" id="s1"><img src="/assets/logo.png" alt="GOAT Sliders" /></div>
+  <div class="sticker" id="s2"><div class="t">Slidin'<br/>Deliciously</div><div class="s">G.O.A.T Sliders</div></div>
+  <div class="sticker" id="s3"><div class="t">Fresh<br/><span class="accent">Made-To-Order</span><br/>Quick</div></div>
+  <div class="sticker" id="s4"><div class="t">The <span class="accent">G.O.A.T</span><br/>of Sliders</div></div>
+  <div class="sticker" id="s5"><div class="t">Hot &amp;<br/>Fresh</div></div>
+  <div class="sticker" id="s6"><div class="t">100%<br/><span class="accent">Made Fresh</span><br/>To Order</div></div>
+  <div class="url">goatsliders.com</div>
+</div>
+
+<script>
+  // Build seamless wrapping tile: offset grid of logos + decorations that wrap edges
+  const wrap = document.getElementById('wrap');
+  const S = 1024, LW = 190, LH = LW * (1024/1536);
+  const cols = 4, rows = 4;
+  const cw = S / cols, rh = S / rows;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const off = (r % 2) ? cw / 2 : 0;
+      const x = c * cw + off + (cw - LW) / 2;
+      const y = r * rh + (rh - LH) / 2;
+      const rot = (r + c) % 2 ? 9 : -9;
+      // draw logo plus wrapped copies near edges for seamless tiling
+      [[x, y], [x - S, y], [x + S, y], [x, y - S], [x, y + S]].forEach(([px, py]) => {
+        if (px > -LW && px < S && py > -LH && py < S) {
+          const img = document.createElement('img');
+          img.src = '/assets/logo.png';
+          img.className = 'logo';
+          img.style.left = px + 'px';
+          img.style.top = py + 'px';
+          img.style.transform = `rotate(${rot}deg)`;
+          wrap.appendChild(img);
+        }
+      });
+      // star between logos
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.textContent = '★';
+      star.style.fontSize = '26px';
+      star.style.left = (c * cw + off + cw - 16) + 'px';
+      star.style.top = (r * rh + rh - 30) + 'px';
+      wrap.appendChild(star);
+      // green dot
+      const dot = document.createElement('div');
+      dot.className = 'dot';
+      dot.style.background = '#024423';
+      dot.style.width = dot.style.height = '12px';
+      dot.style.left = (c * cw + off + 14) + 'px';
+      dot.style.top = (r * rh + 12) + 'px';
+      wrap.appendChild(dot);
+    }
+  }
+</script>
+</body>
+</html>
