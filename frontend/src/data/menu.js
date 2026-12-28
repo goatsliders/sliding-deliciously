@@ -59,7 +59,7 @@ export const MENU = {
 export const ALL_ITEMS = Object.values(MENU).flatMap((s) => s.items);
 
 export const IMAGES = {
-  hero: "/assets/italian-cheese-melt.png",
+  hero: "https://customer-assets-lqy194kg.emergentagent.net/job_sliders-goat--6xkb4hal/artifacts/798db4c3d3a80f8c_G.O.A.T%20Sliders%20Comfort%20Food%20Spread.png",
   veg: "/assets/cheese-pull-tray.png",
   chicken: "/assets/chicken-cheese-melt.png",
   party: "/assets/party-collage.png",
